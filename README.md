@@ -1,16 +1,66 @@
-# React + Vite
+# StreamVibe 🎬
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern streaming platform homepage built using React and Vite, inspired by popular OTT platforms.
 
-Currently, two official plugins are available:
+## Features
+- Responsive navigation bar
+- Hero section with featured content
+- Video player with playback controls
+- Trending shows section
+- Reusable React components
+- Dynamic show cards using props
+- Horizontal scrolling show rows
+- Dark-themed user interface
+- Hover animations on show cards
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
 
-## React Compiler
+## Project Structure
+```text
+src/
+├── components/
+│   ├── Navbar.jsx
+│   ├── Hero.jsx
+│   ├── ShowCard.jsx
+│   └── ShowRow.jsx
+├── data/
+│   └── shows.js
+├── App.jsx
+├── App.css
+└── index.css
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+public/
+├── posters/
+└── flower.mp4
+```
 
-## Expanding the Oxlint configuration
+## Run Locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Clone the repository:
+   `git clone https://github.com/Meghana0612/StreamVibe.git`
+
+2. Navigate into the folder:
+   `cd StreamVibe`
+
+3. Install dependencies:
+   `npm install`
+
+4. Start the development server:
+   `npm run dev`
+
+## Learning Outcomes
+- React component development
+- Passing data through props
+- Rendering dynamic lists using map()
+- CSS layouts and horizontal scrolling
+- Basic frontend project development
+
+## Developer
+Meghana
+
+GitHub: https://github.com/Meghana0612
