@@ -64,3 +64,14 @@ public/
 Meghana
 
 GitHub: https://github.com/Meghana0612
+
+## Screenshots
+
+### Homepage
+![StreamVibe Homepage](screenshots/homepage.png)
+
+### Trending Now
+![Trending Shows](screenshots/trending.png)
+
+### Comedy and Crime Categories
+![Show Categories](screenshots/categories.png)
