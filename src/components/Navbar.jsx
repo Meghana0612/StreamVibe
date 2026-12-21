@@ -1,5 +1,5 @@
 
-function Navbar() {
+function Navbar({ watchlistCount = 0 }) {
   return (
     <nav className="navbar">
       <h2 className="logo">STREAMVIBE</h2>
@@ -9,6 +9,13 @@ function Navbar() {
         <a href="#trending">Trending</a>
         <a href="#comedy">Comedy</a>
         <a href="#shows">All Shows</a>
+
+        <a href="#watchlist" className="watchlist-link">
+          My Watchlist
+          <span className="watchlist-count">
+            {watchlistCount}
+          </span>
+        </a>
       </div>
 
       <button className="login-btn">Sign In</button>

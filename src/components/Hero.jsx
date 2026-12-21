@@ -20,10 +20,10 @@ function Hero() {
         </div>
 
         
-<video controls width="450">
-  <source src="/flower.mp4" type="video/mp4" />
-  Your browser does not support video.
-</video>
+        <video controls width="450">
+          <source src="/flower.mp4" type="video/mp4" />
+            Your browser does not support video.
+        </video>
 
 
       </div>
