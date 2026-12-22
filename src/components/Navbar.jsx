@@ -1,26 +1,28 @@
 
+import { Link } from "react-router-dom";
+
 function Navbar({ watchlistCount = 0 }) {
   return (
     <nav className="navbar">
-      <a href="/" className="logo">
+      <Link to="/" className="logo">
         STREAMVIBE
-      </a>
+      </Link>
 
       <div className="nav-links">
-        <a href="/">Home</a>
+        <Link to="/">Home</Link>
 
-        <a href="/#trending">Trending</a>
+        <Link to="/#trending">Trending</Link>
 
-        <a href="/#shows">Comedy</a>
+        <Link to="/#shows">Comedy</Link>
 
-        <a href="/#shows">All Shows</a>
+        <Link to="/#shows">All Shows</Link>
 
-        <a href="/#watchlist" className="watchlist-link">
+        <Link to="/watchlist" className="watchlist-link">
           My Watchlist
           <span className="watchlist-count">
             {watchlistCount}
           </span>
-        </a>
+        </Link>
       </div>
 
       <button className="login-btn">Sign In</button>

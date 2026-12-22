@@ -497,3 +497,277 @@
   color: #bbb;
   margin-top: 6px;
 }
+
+/* Star Rating */
+.star-rating {
+  margin: 20px 0;
+}
+
+.star-rating p {
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.stars {
+  display: flex;
+  gap: 6px;
+}
+
+.star {
+  background: transparent;
+  border: none;
+  color: #777;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+.star.active {
+  color: #ffc107;
+}
+
+.rating-text {
+  display: inline-block;
+  color: #bbb;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* =================================
+   WEEK 4 - RESPONSIVE DESIGN
+================================= */
+
+/* Tablet screens */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 3%;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .show-row {
+    padding: 20px 3%;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+
+  /* Navbar */
+  .navbar {
+    height: auto;
+    min-height: 65px;
+    padding: 15px 4%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 10px 0;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .login-btn {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 400px;
+    padding: 40px 5%;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .tagline {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .hero-content > p:not(.tagline) {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .hero-buttons button {
+    padding: 10px 18px;
+  }
+
+  /* Show rows */
+  .show-row {
+    padding: 18px 4%;
+  }
+
+  .show-row h2 {
+    font-size: 20px;
+  }
+
+  .show-list {
+    gap: 12px;
+  }
+
+  .show-card {
+    flex: 0 0 145px;
+    min-width: 145px;
+    width: 145px;
+  }
+
+  .show-card img {
+    height: 200px;
+  }
+
+  .show-info {
+    padding: 10px;
+  }
+
+  .show-info h3 {
+    font-size: 14px;
+  }
+
+  .show-info p {
+    font-size: 11px;
+  }
+
+  .watchlist-button {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  /* Genre buttons */
+  .genre-filter {
+    padding: 20px 4%;
+  }
+
+  .genre-filter h2 {
+    font-size: 20px;
+  }
+
+  .genre-buttons {
+    gap: 8px;
+  }
+
+  .genre-buttons button {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  /* Search */
+  .search-section {
+    padding: 20px 4%;
+  }
+
+  .search-section h2 {
+    font-size: 20px;
+  }
+
+  .search-section form {
+    flex-direction: column;
+  }
+
+  .search-section input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .search-section button {
+    width: 100%;
+  }
+
+  /* Individual show page */
+  .show-page {
+    padding: 25px 4%;
+  }
+
+  .show-details-container {
+    gap: 20px;
+  }
+
+  .show-details-poster {
+    width: 190px;
+    height: 285px;
+  }
+
+  .show-details-info {
+    width: 100%;
+  }
+
+  .show-details-info h1 {
+    font-size: 25px;
+  }
+
+  .show-details-info p {
+    font-size: 14px;
+  }
+
+  .show-summary {
+    font-size: 14px;
+  }
+
+  /* Cast */
+  .cast-section {
+    margin-top: 35px;
+  }
+
+  .cast-section h2 {
+    font-size: 21px;
+  }
+
+  .cast-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cast-card img {
+    height: 140px;
+  }
+
+  /* Watchlist page */
+  .watchlist-page {
+    padding: 20px 4%;
+  }
+
+  .watchlist-page h1 {
+    font-size: 26px;
+  }
+
+  /* Ratings */
+  .star {
+    font-size: 27px;
+  }
+}

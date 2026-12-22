@@ -1,13 +1,27 @@
 
 import { Link } from "react-router-dom";
+import { useWatchlist } from "../context/WatchlistContext";
 
-function ShowCard({ show, isInWatchlist, onToggleWatchlist }) {
+function ShowCard({ show }) {
+  const {
+    addToWatchlist,
+    removeFromWatchlist,
+    isInWatchlist,
+  } = useWatchlist();
+
+  const saved = isInWatchlist(show.id);
+
+  function handleWatchlist() {
+    if (saved) {
+      removeFromWatchlist(show.id);
+    } else {
+      addToWatchlist(show);
+    }
+  }
+
   return (
     <div className="show-card">
-      <Link
-        to={`/show/${show.id}`}
-        className="show-card-content"
-      >
+      <Link to={`/show/${show.id}`} className="show-card-content">
         <img
           src={
             show.image?.medium ||
@@ -37,9 +51,9 @@ function ShowCard({ show, isInWatchlist, onToggleWatchlist }) {
 
       <button
         className="watchlist-button"
-        onClick={() => onToggleWatchlist(show.id)}
+        onClick={handleWatchlist}
       >
-        {isInWatchlist ? "✓ Remove" : "+ Watchlist"}
+        {saved ? "✓ Remove" : "+ Watchlist"}
       </button>
     </div>
   );

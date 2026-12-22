@@ -1,16 +1,27 @@
 
 import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
+import WatchlistPage from "./pages/WatchlistPage";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ShowRow from "./components/ShowRow";
 import ShowPage from "./pages/ShowPage";
+import {
+  WatchlistProvider,
+  useWatchlist,
+} from "./context/WatchlistContext";
 
 import "./App.css";
 
-// Homepage component
-function HomePage({ watchlist, onToggleWatchlist }) {
+function HomePage() {
+  const {
+    watchlist,
+    addToWatchlist,
+    removeFromWatchlist,
+    isInWatchlist,
+  } = useWatchlist();
+
   const [shows, setShows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -21,7 +32,6 @@ function HomePage({ watchlist, onToggleWatchlist }) {
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState("");
 
-  // Fetch all shows
   useEffect(() => {
     const controller = new AbortController();
 
@@ -57,7 +67,6 @@ function HomePage({ watchlist, onToggleWatchlist }) {
     return () => controller.abort();
   }, []);
 
-  // Search shows
   async function handleSearch(event) {
     event.preventDefault();
 
@@ -83,10 +92,18 @@ function HomePage({ watchlist, onToggleWatchlist }) {
 
       const data = await response.json();
       setSearchResults(data.map((item) => item.show));
-    } catch (err) {
+    } catch {
       setSearchError("Unable to search shows. Please try again.");
     } finally {
       setSearchLoading(false);
+    }
+  }
+
+  function handleToggleWatchlist(show) {
+    if (isInWatchlist(show.id)) {
+      removeFromWatchlist(show.id);
+    } else {
+      addToWatchlist(show);
     }
   }
 
@@ -102,10 +119,6 @@ function HomePage({ watchlist, onToggleWatchlist }) {
           (show.genres || []).includes(selectedGenre)
         );
 
-  const watchlistShows = shows.filter((show) =>
-    watchlist.includes(show.id)
-  );
-
   return (
     <>
       <div id="home">
@@ -116,12 +129,11 @@ function HomePage({ watchlist, onToggleWatchlist }) {
         <section className="watchlist-section" id="watchlist">
           <h2>My Watchlist</h2>
 
-          {watchlistShows.length > 0 ? (
+          {watchlist.length > 0 ? (
             <ShowRow
               title=""
-              shows={watchlistShows}
-              watchlist={watchlist}
-              onToggleWatchlist={onToggleWatchlist}
+              shows={watchlist}
+              onToggleWatchlist={handleToggleWatchlist}
             />
           ) : (
             <p className="empty-watchlist">
@@ -181,8 +193,7 @@ function HomePage({ watchlist, onToggleWatchlist }) {
                 <ShowRow
                   title={`Search Results for "${searchTerm}"`}
                   shows={searchResults}
-                  watchlist={watchlist}
-                  onToggleWatchlist={onToggleWatchlist}
+                  onToggleWatchlist={handleToggleWatchlist}
                 />
 
                 {searchResults.length === 0 && (
@@ -222,8 +233,7 @@ function HomePage({ watchlist, onToggleWatchlist }) {
                           (a.rating?.average || 0)
                       )
                       .slice(0, 20)}
-                    watchlist={watchlist}
-                    onToggleWatchlist={onToggleWatchlist}
+                    onToggleWatchlist={handleToggleWatchlist}
                   />
 
                   {filteredShows.length === 0 && (
@@ -239,44 +249,27 @@ function HomePage({ watchlist, onToggleWatchlist }) {
   );
 }
 
-// Main application
-function App() {
-  const [watchlist, setWatchlist] = useState([]);
-
-  function toggleWatchlist(showId) {
-    setWatchlist((currentWatchlist) =>
-      currentWatchlist.includes(showId)
-        ? currentWatchlist.filter((id) => id !== showId)
-        : [...currentWatchlist, showId]
-    );
-  }
+function AppContent() {
+  const { watchlist } = useWatchlist();
 
   return (
     <>
       <Navbar watchlistCount={watchlist.length} />
 
       <Routes>
-        <Route
-          path="/"
-          element={
-            <HomePage
-              watchlist={watchlist}
-              onToggleWatchlist={toggleWatchlist}
-            />
-          }
-        />
-
-        <Route
-          path="/show/:id"
-          element={
-            <ShowPage
-              watchlist={watchlist}
-              onToggleWatchlist={toggleWatchlist}
-            />
-          }
-        />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/show/:id" element={<ShowPage />} />
+        <Route path="/watchlist" element={<WatchlistPage />} />
       </Routes>
     </>
+  );
+}
+
+function App() {
+  return (
+    <WatchlistProvider>
+      <AppContent />
+    </WatchlistProvider>
   );
 }
 

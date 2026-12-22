@@ -1,16 +1,23 @@
 
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useWatchlist } from "../context/WatchlistContext";
+import StarRating from "../components/StarRating";
 
-function ShowPage({ watchlist, onToggleWatchlist }) {
+function ShowPage() {
   const { id } = useParams();
+
+  const {
+    addToWatchlist,
+    removeFromWatchlist,
+    isInWatchlist,
+  } = useWatchlist();
 
   const [show, setShow] = useState(null);
   const [cast, setCast] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch show details and cast
   useEffect(() => {
     const controller = new AbortController();
 
@@ -33,7 +40,6 @@ function ShowPage({ watchlist, onToggleWatchlist }) {
         const data = await response.json();
         setShow(data);
 
-        // Fetch cast information
         const castResponse = await fetch(
           `https://api.tvmaze.com/shows/${id}/cast`,
           { signal: controller.signal }
@@ -74,7 +80,15 @@ function ShowPage({ watchlist, onToggleWatchlist }) {
     );
   }
 
-  const isInWatchlist = watchlist.includes(show.id);
+  const saved = isInWatchlist(show.id);
+
+  function handleWatchlist() {
+    if (saved) {
+      removeFromWatchlist(show.id);
+    } else {
+      addToWatchlist(show);
+    }
+  }
 
   const summary = show.summary
     ? show.summary.replace(/<[^>]*>/g, "")
@@ -121,19 +135,19 @@ function ShowPage({ watchlist, onToggleWatchlist }) {
           </p>
 
           <p className="show-summary">{summary}</p>
+          <StarRating showId={show.id} />
 
           <button
             className="watchlist-button"
-            onClick={() => onToggleWatchlist(show.id)}
+            onClick={handleWatchlist}
           >
-            {isInWatchlist
+            {saved
               ? "✓ Remove from Watchlist"
               : "+ Add to Watchlist"}
           </button>
         </div>
       </div>
 
-      {/* Cast section */}
       <section className="cast-section">
         <h2>Cast & Characters</h2>
 
