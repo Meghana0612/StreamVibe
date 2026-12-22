@@ -42,16 +42,7 @@ A modern, responsive streaming platform homepage built using **React.js and Vite
 - Git and GitHub
 - Vercel (Deployment)
 
-## 📸 Screenshots
 
-### Homepage
-![StreamVibe Homepage](./screenshots/homepage.png)
-
-### Genre Filtering
-![Genre Filtering](./screenshots/genre-filter.png)
-
-### My Watchlist
-![My Watchlist](./screenshots/watchlist.png)
 
 ## 📂 Project Structure
 
