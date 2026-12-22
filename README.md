@@ -1,7 +1,6 @@
-
 # StreamVibe 🎬
 
-A modern, responsive streaming platform homepage built using **React.js and Vite**, inspired by popular OTT platforms. StreamVibe provides an interactive browsing experience with genre filters, show details, and a personalized watchlist.
+A modern, responsive streaming platform built using **React.js and Vite**, inspired by popular OTT platforms. StreamVibe provides an interactive browsing experience with show discovery, genre filtering, search, detailed show information, cast details, personalized watchlists, and user ratings.
 
 ## 🚀 Live Demo
 
@@ -32,6 +31,26 @@ A modern, responsive streaming platform homepage built using **React.js and Vite
 - Keyboard interaction – press Escape to close the modal
 - Interactive navigation links
 
+### Week 3 – API Integration and Routing
+- Integrated TVMaze API to fetch show information
+- Dynamic show search functionality
+- Individual show details pages
+- React Router navigation
+- Dynamic routing using show IDs
+- Loading and error handling
+- Cast and character information using API integration
+
+### Week 4 – Context API, Ratings and Persistence
+- Created WatchlistContext using React Context API
+- Shared watchlist state across components using useContext
+- Added and removed shows from the watchlist
+- Stored complete show information in the watchlist
+- Persistent watchlist using localStorage
+- Created an interactive 1–5 star rating component
+- Saved individual show ratings using localStorage
+- Dedicated My Watchlist page
+- Responsive layout for mobile devices
+
 ## 🛠️ Tech Stack
 
 - React.js
@@ -39,10 +58,12 @@ A modern, responsive streaming platform homepage built using **React.js and Vite
 - HTML5
 - CSS3
 - Vite
+- React Router DOM
+- React Context API
+- TVMaze REST API
+- Browser localStorage
 - Git and GitHub
 - Vercel (Deployment)
-
-
 
 ## 📂 Project Structure
 
@@ -57,9 +78,13 @@ StreamVibe/
 │   │   ├── Hero.jsx
 │   │   ├── ShowCard.jsx
 │   │   ├── ShowRow.jsx
-│   │   └── ShowModal.jsx
+│   │   └── StarRating.jsx
+│   ├── context/
+│   │   └── WatchlistContext.jsx
+│   ├── pages/
+│   │   ├── ShowPage.jsx
+│   │   └── WatchlistPage.jsx
 │   ├── data/
-│   │   └── shows.js
 │   ├── App.jsx
 │   ├── App.css
 │   ├── index.css
@@ -99,17 +124,23 @@ StreamVibe/
 
 ## 📚 Learning Outcomes
 
-- React functional components
+- Building reusable React functional components
 - Managing state using useState
+- Sharing state using React Context API and useContext
 - Handling events and user interactions
-- Passing data and functions through props
+- Passing data through props
 - Rendering dynamic lists using map()
-- Filtering data using filter()
+- Filtering and searching data
 - Conditional rendering
-- Managing component interactions
-- Using useEffect for keyboard events
-- CSS layouts, transitions, and responsive design
-- GitHub version control and Vercel deployment
+- Fetching external API data using fetch()
+- Managing side effects using useEffect
+- Implementing dynamic routing using React Router
+- Handling API loading and error states
+- Persisting application data using localStorage
+- Creating interactive star ratings
+- Building responsive layouts using CSS
+- Using GitHub for version control
+- Building and deploying React applications using Vercel
 
 ## 👩‍💻 Developer
 
